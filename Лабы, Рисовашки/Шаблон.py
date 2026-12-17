@@ -107,19 +107,14 @@ axes[0,0].set_ylabel("$P,$ Н, нагрузка")
 
 #               ИЛИ, ЕСЛИ ГРАФИК ОДИН
 
-fig, ax = plt.subplots(figsize=(12, 10))
+fig, ax = plt.subplots(figsize=(12, 8))
 
 plt.title(r"Измерение сопротивления проволоки")
 plt.ylabel("$V_B$, мВ")
 plt.xlabel(r"$I_A$, мА")
-#ax.yaxis.set_major_locator(ticker.MultipleLocator(base=100))
-#ax.yaxis.set_minor_locator(ticker.MultipleLocator(base=20))
-#ax.yaxis.set_major_locator(ticker.MultipleLocator(base=100))
-#ax.xaxis.set_minor_locator(ticker.MultipleLocator(base=10))
-ax.spines['left'].set_position('zero')  
-ax.spines['bottom'].set_position('zero')  
-ax.set_xlim(0, 400)
-ax.set_ylim(0, 800)
+
+#ax.set_xlim(0, 400)
+#ax.set_ylim(0, 800)
 
 for i in range(len(a)):
     plt.plot(a[i], b[i], marker="s", color = "green", markersize = 5)
@@ -128,6 +123,18 @@ ax.scatter(a[0], b[0], marker="s", color = "green", label = "$l = 50$ см, \n$k
 
 
 
+z = np.polyfit(x, y, 1)
+p = np.poly1d(z)
+print(p)
+x1 = np.linspace(0, 1.6)
+plt.plot(x1, p(x1), color = "black")
+
 #plt.legend(loc='lower right')       plt.show()
 
 
+#ax.yaxis.set_major_locator(ticker.MultipleLocator(base=100))
+#ax.yaxis.set_minor_locator(ticker.MultipleLocator(base=20))
+#ax.yaxis.set_major_locator(ticker.MultipleLocator(base=100))
+#ax.xaxis.set_minor_locator(ticker.MultipleLocator(base=10))
+#ax.spines['left'].set_position('zero')  
+#ax.spines['bottom'].set_position('zero')  
