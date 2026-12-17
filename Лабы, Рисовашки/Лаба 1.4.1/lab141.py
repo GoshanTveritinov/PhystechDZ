@@ -126,10 +126,10 @@ plt.plot(x1, p(x1), color = "black")
 
 x_min = round(- (p[1]) /  (2*p[2]), 2)
 print(x_min, p(x_min), "Точка минимума")
-ax.scatter(x_min, p(x_min), marker="s", color = "red", linewidths = 5, label = "Точка минимума")
+ax.scatter(x_min, p(x_min), marker="s", color = "red", linewidths = 5, label = "Точка минимума ")
 
 plt.legend(loc='upper right')      
-plt.show()
+#plt.show()
 
 
 
@@ -153,16 +153,86 @@ plt.ylabel("$v = a^2, м^2$")
 
 for i in range(len(u)):
     plt.plot(u[i], v[i], marker="s", color = "green", markersize = 5)
-    plt.errorbar(u[i], v[i], xerr = 7.5*max(u)/100, yerr=max(v)*0.12, color = "black", capsize = 8)
+    #plt.errorbar(u[i], v[i], xerr = 7.5*max(u)/100, yerr=max(v)*0.12, color = "black", capsize = 8)
 #ax.scatter(u[1], v[1], marker="s", color = "red", linewidths=5, label = "")
 
+yerr = [0 for i in range(len(v))]
+for i in range(len(v)):
+    sigmaa = 5 #mm
+    epsa = sigmaa / a_mm[i]
+    epsy = 2*epsa
+    sigmay = epsy * nn(a_mm)[i]
+    yerr[i] = 1/sigmay
+print(yerr)
 
 z = np.polyfit(u, v, 1)
+#print("Тут стандартные ошибки коэфициентов: ", np.sqrt(np.diag(covar)))
 p = np.poly1d(z)
 print(p)
 x1 = np.linspace(0.3, 0.85)
 plt.plot(x1, p(x1), color = "black")
 
 pog2(v, u)
+
+
+
+
+
+'''
+def pog3(x, y, pogx, pogy):    # y = kx + b
+    l = len(x)  
+    xshtr = 0
+    yshtr = 0
+    xyshtr = 0
+    xxshtr = 0
+
+    Omegax = 0
+    Omegay = 0
+    Omegaxy = 0
+    Omegaxx = 0
+
+    xy = [x[i]*y[i] for i in range(l)]
+    xx = nn(x)
+
+    for i in range(l):
+        omegaix = 1/ (pogx[i])**2
+        omegaiy = 1/ (pogy[i])**2
+        omegaixy = omegaix*omegaiy
+        omegaixx = omegaix**2
+
+        Omegax += omegaix
+        Omegay += omegaiy
+        Omegaxy += omegaixy
+        Omegaxx += omegaixx
+
+        xshtr += omegaix * x[i]
+        yshtr += omegaiy * y[i]
+        xyshtr += omegaixy * xy[i]
+        xxshtr += omegaixx * xx[i]
+
+    xshtr = xshtr / Omegax
+    yshtr = yshtr / Omegay
+    xyshtr = xyshtr / Omegaxy
+    xxshtr = xxshtr / Omegaxx
+
+    k = (xyshtr - xyshtr * yshtr) / (xxshtr - xyshtr**2)
+    b = yshtr - k * xshtr
+
+    global blokofpog
+    blokofpog = [k, b, 0, 0]
+'''
+
+u = np.array(u)
+v = np.array(v)
+yerr = np.array(yerr)
+covar = np.polyfit(u, v, deg = 1, w = yerr, cov = True, full=False)
+print("Тут стандартные ошибки коэфициентов: ")
+print(covar[0])
+
+x2 = np.linspace(0.3, 0.85)
+y2 = covar[0][0]*x2 + covar[0][1]
+plt.plot(x2, y2, color = "red")
+
+
 
 plt.show()
